@@ -29,8 +29,9 @@ const Roots = lazy(() => import("@/pages/roots"));
 const Logs = lazy(() => import("@/pages/logs"));
 const Settings = lazy(() => import("@/pages/settings"));
 const About = lazy(() => import("@/pages/about"));
+const Canvas = lazy(() => import("@/pages/canvas"));
 const SetupGuide = lazy(() => import("@/components/setup-guide"));
-const pages = [["overview", "概览"], ["connection", "连接"], ["roots", "文件权限"], ["logs", "日志"], ["settings", "设置"], ["about", "关于"]] as const;
+const pages = [["overview", "概览"], ["canvas", "画布"], ["connection", "连接"], ["roots", "文件权限"], ["logs", "日志"], ["settings", "设置"], ["about", "关于"]] as const;
 const legacyGuidePreference = "muse-connector:setup-in-progress";
 
 function shouldResumeGuide(key: string, useLegacy: boolean) {
@@ -201,7 +202,7 @@ function AppContent({ bridge }: { bridge: BridgeModel }) {
   return <TooltipProvider><main className="flex h-dvh flex-col" style={{ "--setup-guide-space": `${guideSpace}px` } as CSSProperties}>
     <header className="app-shell app-header flex shrink-0 items-center justify-between gap-3">
       <div className="flex min-w-0 flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-3"><h1 className="text-xl leading-7 font-semibold">{t("Muse连接器")}</h1>{s ? <Badge variant="outline">{s.profile === "development" ? t("开发隔离") : `v${s.version}`}</Badge> : null}</div>
+        <div className="flex flex-wrap items-center gap-3"><h1 className="text-xl leading-7 font-semibold">{t("Muse工具箱")}</h1>{s ? <Badge variant="outline">{s.profile === "development" ? t("开发隔离") : `v${s.version}`}</Badge> : null}</div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1" role="status" aria-atomic="true"><StatusBadge tone={presentation.tone} pending={presentation.pending}>{presentation.label}</StatusBadge>{connectionDirty ? <span className="text-caption text-muted-foreground">{t("连接草稿未应用")}</span> : null}</div>
       </div>
       {showConnectionControl ? <Button disabled={!s || transitional || (paused && (!!s.setup_error || !!busy || (s.profile === "production" && !providerToolAvailable(s))))} onClick={() => void bridge.run(paused ? "startConnection" : "pauseConnection", "toggle_connection", { enable: paused }, paused ? undefined : t("本应用连接已暂停"))}>
@@ -209,7 +210,7 @@ function AppContent({ bridge }: { bridge: BridgeModel }) {
       </Button> : null}
     </header>
     <Tabs value={page} onValueChange={navigate} className="min-h-0 flex-1 gap-0">
-      <nav className="app-shell app-navigation shrink-0" aria-label={t("主导航")}><TabsList className="grid h-10 w-full grid-cols-6">{pages.map(([value, label]) => <TabsTrigger key={value} value={value} title={t(label)} className="min-w-0 overflow-hidden px-1.5 text-center text-xs sm:text-sm"><span className="truncate">{t(label)}</span></TabsTrigger>)}</TabsList></nav>
+      <nav className="app-shell app-navigation shrink-0" aria-label={t("主导航")}><TabsList className="grid h-10 w-full grid-cols-7">{pages.map(([value, label]) => <TabsTrigger key={value} value={value} title={t(label)} className="min-w-0 overflow-hidden px-1.5 text-center text-xs sm:text-sm"><span className="truncate">{t(label)}</span></TabsTrigger>)}</TabsList></nav>
       <ScrollArea ref={scroll} className="app-scroll min-h-0 flex-1" type="hover" scrollHideDelay={150}>
         <div className="app-shell app-page flex flex-col gap-4">
           {error && !confirmation && !(needsAttention && error === s?.status.note) ? <Notice title={t("操作未完成")} error><p>{diagnostic(error)}</p><Button variant="ghost" size="sm" onClick={() => bridge.setError(null)}><X data-icon="inline-start" />{t("收起提示")}</Button></Notice> : null}
@@ -218,6 +219,7 @@ function AppContent({ bridge }: { bridge: BridgeModel }) {
           {s?.log_errors?.length ? <Notice title={t("日志未能完整保存")} error>{s.log_errors.map(diagnostic).join(" · ")}</Notice> : null}
           {s ? <>
             <TabsContent value="overview"><Overview bridge={bridge} confirm={confirm} guideVisible={guideVisible} guiding={guiding} onStartGuide={expandGuide} onOpenConnection={() => navigate("connection", "muse-agent-connection")} onTestPublicConnection={() => testPublicConnection()} /></TabsContent>
+            <TabsContent value="canvas">{page === "canvas" ? <Suspense fallback={loadingPage}><Canvas /></Suspense> : null}</TabsContent>
             {visited.has("connection") ? <TabsContent value="connection" forceMount className="data-[state=inactive]:hidden"><Suspense fallback={loadingPage}><Connection bridge={bridge} deviceName={deviceName} confirm={confirm} guiding={guiding} onDirtyChange={setConnectionDirty} onStartGuide={expandGuide} onCollapseGuide={() => setGuideMode("collapsed")} /></Suspense></TabsContent> : null}
             <TabsContent value="roots">{page === "roots" ? <Suspense fallback={loadingPage}><Roots bridge={bridge} guided={guideVisible && !hasFileGrant(s.file_access)} guiding={guiding} onAccessSaved={expandGuide} confirm={confirm} /></Suspense> : null}</TabsContent>
             {visited.has("logs") ? <TabsContent value="logs" forceMount className="data-[state=inactive]:hidden"><Suspense fallback={loadingPage}><Logs key={s.run_id} bridge={bridge} selected={page === "logs"} /></Suspense></TabsContent> : null}

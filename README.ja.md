@@ -168,3 +168,4 @@ pnpm -C muse-connector tauri build --bundles app --config '{"bundle":{"createUpd
 ## ライセンスと謝辞
 
 本プロジェクトは [MIT License](./LICENSE) のもとでオープンソース公開されています。旧ファイル API は [muse-file-bridge](https://github.com/TTNAN/muse-file-bridge) v0.3 プロトコルに基づいています。サードパーティ製コンポーネントとライセンス表示については [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) をご覧ください。
+> このブランチは Muse Toolbox のキャンバス試作版です。追加機能と公開時の制限は [TOOLBOX.md](TOOLBOX.md) を参照してください。元の著作権表示とライセンスは保持しています。

@@ -73,3 +73,7 @@ This changelog tracks feature updates, security hardening, and bug fixes for Mus
 - **Dedicated Muse token & file API**: Separate `/agent/v1` endpoints and dedicated `agent-token` (issue, copy, reveal, rotate, revoke) supporting search, list, read, write, and mkdir.
 - **Public tunnels & tray controls**: Tailscale Funnel by default plus Cloudflare quick and named tunnels, tray start/stop controls, access stats and logs, and English / Simplified Chinese UI.
 - **Windows distribution**: Portable ZIP archive, NSIS installer, and `SHA256SUMS.txt`.
+# Muse Toolbox prototype · 2026-11-27
+
+- Added a local task canvas with node editing, dragging, links, and JSON import/export.
+- The canvas plans workflows only; it does not execute file operations or commands.

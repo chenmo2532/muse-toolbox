@@ -1,4 +1,6 @@
 export const english = {
+  "Muse工具箱": "Muse Toolbox",
+  "画布": "Canvas",
   "概览": "Overview",
   "连接": "Connection",
   "文件权限": "File Access",
@@ -621,6 +623,8 @@ export const english = {
 } as const;
 
 export const japanese: Record<keyof typeof english, string> = {
+  "Muse工具箱": "Museツールボックス",
+  "画布": "キャンバス",
   "概览": "概要",
   "连接": "接続",
   "文件权限": "ファイル権限",

@@ -168,3 +168,4 @@ This project links to and recognizes the [LINUX DO](https://linux.do/) community
 ## License and acknowledgments
 
 MuseLink is open-sourced under the [MIT License](./LICENSE). The legacy file API is based on the [muse-file-bridge](https://github.com/TTNAN/muse-file-bridge) v0.3 protocol. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for third-party licenses and bundled binary notices.
+> This branch is a Muse Toolbox canvas prototype. See [TOOLBOX.md](TOOLBOX.md) for the added features and release limitations. Original attribution and license are preserved.

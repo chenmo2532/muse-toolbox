@@ -18,7 +18,7 @@ const diagnosticPatterns = [
 export function LanguageProvider({ language, children }: { language: Language; children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = language === "zh-CN" ? "Muse连接器" : catalogs[language]["Muse连接器"];
+    document.title = language === "zh-CN" ? "Muse工具箱" : catalogs[language]["Muse工具箱"];
   }, [language]);
 
   return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>;

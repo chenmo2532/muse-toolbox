@@ -2,6 +2,8 @@
   <img src="assets/muselink-logo.png" alt="MuseLink 应用图标" width="128">
 </p>
 
+> 本分支是「Muse工具箱」画布原型。新增功能和发布限制见 [TOOLBOX.md](TOOLBOX.md)。原项目署名与许可保留。
+
 <h1 align="center">MuseLink · Muse连接器</h1>
 
 <p align="center">
