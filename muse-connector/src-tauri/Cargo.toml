@@ -1,9 +1,9 @@
 [package]
 name = "muse-connector"
-version = "0.3.0"
-description = "MuseLink connects Muse to authorized Windows files and optional sandboxed local commands."
+version = "0.3.1"
+description = "Muse Toolbox connects Muse to authorized local files and provides a task canvas."
 license = "MIT"
-repository = "https://github.com/Aenvo/MuseLink"
+repository = "https://github.com/chenmo2532/muse-toolbox"
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html

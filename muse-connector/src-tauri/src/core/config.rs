@@ -1,4 +1,4 @@
-//! 沿用 Python 版 `~/.muse-bridge/config.json` 的路径、字段和默认值。
+//! Muse工具箱使用独立数据目录；配置字段延续原连接器格式。
 //! 写回 UTF-8 无 BOM；严格字段类型与现存绝对目录校验属于有意收紧。
 
 use std::collections::BTreeMap;
@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-pub const DEFAULT_PORT: u16 = 18790;
+pub const DEFAULT_PORT: u16 = 18796;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BridgeConfig {
@@ -24,10 +24,10 @@ fn default_port() -> u16 {
 
 impl Default for BridgeConfig {
     fn default() -> Self {
-        // 与 Python load_config 的兜底一致：默认只暴露 Documents\MuseBridge，只读
+        // 默认只暴露 Documents\MuseToolbox，只读。
         let mut roots = BTreeMap::new();
         if let Some(doc) = dirs::document_dir() {
-            roots.insert("bridge".to_string(), doc.join("MuseBridge"));
+            roots.insert("bridge".to_string(), doc.join("MuseToolbox"));
         }
         Self {
             port: DEFAULT_PORT,
@@ -37,11 +37,11 @@ impl Default for BridgeConfig {
     }
 }
 
-/// `~/.muse-bridge`
+/// `~/.muse-toolbox`
 pub fn bridge_home() -> PathBuf {
     dirs::home_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join(".muse-bridge")
+        .join(".muse-toolbox")
 }
 
 pub fn config_path() -> PathBuf {
@@ -152,7 +152,7 @@ mod tests {
         let input = serde_json::json!({"roots":{"r":dir},"future_option":{"enabled":true}});
         std::fs::write(&path, format!("\u{feff}{input}")).unwrap();
         let mut cfg = BridgeConfig::load_from(&path).unwrap();
-        assert_eq!(cfg.port, 18790);
+        assert_eq!(cfg.port, DEFAULT_PORT);
         assert!(!cfg.read_only);
         cfg.read_only = true;
         cfg.save_to(&path).unwrap();

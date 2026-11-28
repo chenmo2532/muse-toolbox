@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="assets/muselink-logo.png" alt="MuseLink app icon" width="128">
+  <img src="assets/muse-toolbox-logo.png" alt="Muse Toolbox app icon" width="128">
 </p>
 
-<h1 align="center">MuseLink — Windows File Connector for Muse</h1>
+> Muse Toolbox is an independent preview based on [Aenvo/MuseLink](https://github.com/Aenvo/MuseLink). The canvas plans workflows only. See [TOOLBOX.md](TOOLBOX.md). Original copyright and MIT license are preserved.
+
+<h1 align="center">Muse Toolbox</h1>
 
 <p align="center">
   Let Muse search, read, and write files in authorized Windows folders and drives, and optionally run project commands inside a write-restricted sandbox with local approval.
@@ -10,7 +12,7 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> ·
-  <a href="https://github.com/Aenvo/MuseLink/releases/latest">Download latest</a> ·
+  <a href="https://github.com/chenmo2532/muse-toolbox/releases/latest">Download latest</a> ·
   <a href="#quick-start">Quick start</a> · <a href="#build-from-source">Build from source</a> ·
   <a href="CHANGELOG.en.md">Changelog</a>
 </p>
@@ -59,7 +61,7 @@ These screenshots show the MuseLink interface with sample folders, a demo addres
 
 ## Download and install
 
-Choose a Windows x64 or Linux x64 build from [GitHub Releases](https://github.com/Aenvo/MuseLink/releases/latest) (Windows builds require WebView2).
+Choose a Windows x64 or Linux x64 build from [GitHub Releases](https://github.com/chenmo2532/muse-toolbox/releases/latest) (Windows builds require WebView2).
 
 | Build | Download and launch |
 | --- | --- |
@@ -168,4 +170,3 @@ This project links to and recognizes the [LINUX DO](https://linux.do/) community
 ## License and acknowledgments
 
 MuseLink is open-sourced under the [MIT License](./LICENSE). The legacy file API is based on the [muse-file-bridge](https://github.com/TTNAN/muse-file-bridge) v0.3 protocol. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for third-party licenses and bundled binary notices.
-> This branch is a Muse Toolbox canvas prototype. See [TOOLBOX.md](TOOLBOX.md) for the added features and release limitations. Original attribution and license are preserved.

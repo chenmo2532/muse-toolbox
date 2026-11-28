@@ -120,7 +120,7 @@ impl ServiceController {
                 .validate_config_scope(&config)
                 .map_err(std::io::Error::other)?;
             if profile.is_development() {
-                config.port = 18795;
+                config.port = 18797;
             }
             Ok(config)
         });
@@ -650,7 +650,7 @@ impl ServiceController {
             let config = self.api.config_snapshot();
             let port = self.port_override.unwrap_or_else(|| {
                 if self.profile.is_development() {
-                    18795
+                    18797
                 } else {
                     config.port
                 }
@@ -828,7 +828,7 @@ impl ServiceController {
     }
     pub async fn configure(&self, mut config: BridgeConfig) -> Result<(), String> {
         if self.profile.is_development() {
-            config.port = 18795;
+            config.port = 18797;
         }
         if config.port == 0 {
             return Err("端口必须在 1–65535 之间".into());

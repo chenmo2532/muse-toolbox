@@ -22,15 +22,17 @@ use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, State};
 use tauri_plugin_updater::{Error as UpdaterError, Update, UpdaterExt};
 
-pub const RELEASES_PAGE_URL: &str = "https://github.com/Aenvo/MuseLink/releases/latest";
+pub const RELEASES_PAGE_URL: &str = "https://github.com/chenmo2532/muse-toolbox/releases/latest";
 const DEFAULT_MANIFEST_URL: &str =
-    "https://github.com/Aenvo/MuseLink/releases/latest/download/latest.json";
+    "https://github.com/chenmo2532/muse-toolbox/releases/latest/download/latest.json";
 const CHANGELOG_RAW_ZH_URL: &str =
-    "https://raw.githubusercontent.com/Aenvo/MuseLink/main/CHANGELOG.md";
+    "https://raw.githubusercontent.com/chenmo2532/muse-toolbox/main/CHANGELOG.md";
 const CHANGELOG_RAW_EN_URL: &str =
-    "https://raw.githubusercontent.com/Aenvo/MuseLink/main/CHANGELOG.en.md";
-const CHANGELOG_WEB_ZH_URL: &str = "https://github.com/Aenvo/MuseLink/blob/main/CHANGELOG.md";
-const CHANGELOG_WEB_EN_URL: &str = "https://github.com/Aenvo/MuseLink/blob/main/CHANGELOG.en.md";
+    "https://raw.githubusercontent.com/chenmo2532/muse-toolbox/main/CHANGELOG.en.md";
+const CHANGELOG_WEB_ZH_URL: &str =
+    "https://github.com/chenmo2532/muse-toolbox/blob/main/CHANGELOG.md";
+const CHANGELOG_WEB_EN_URL: &str =
+    "https://github.com/chenmo2532/muse-toolbox/blob/main/CHANGELOG.en.md";
 
 const BUNDLED_CHANGELOG_ZH: &str = include_str!("../../../CHANGELOG.md");
 const BUNDLED_CHANGELOG_EN: &str = include_str!("../../../CHANGELOG.en.md");

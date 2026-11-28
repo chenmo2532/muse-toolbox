@@ -60,7 +60,7 @@ impl Language {
     }
 
     pub fn product_name(self) -> &'static str {
-        self.text("Muse连接器", "MuseLink", "MuseLink")
+        self.text("Muse工具箱", "Muse Toolbox", "Muse Toolbox")
     }
 }
 
@@ -212,7 +212,11 @@ impl RuntimeProfile {
         self.home.join("desktop-state.json")
     }
     pub fn default_port(&self) -> u16 {
-        if self.is_development() { 18795 } else { 18790 }
+        if self.is_development() {
+            18797
+        } else {
+            crate::core::config::DEFAULT_PORT
+        }
     }
     pub fn load_desktop(&self) -> Result<DesktopState, String> {
         match std::fs::read_to_string(self.state_path()) {
@@ -283,7 +287,7 @@ impl RuntimeProfile {
             let root = self.home.join("files");
             std::fs::create_dir_all(&root).map_err(|e| e.to_string())?;
             let cfg = BridgeConfig {
-                port: 18795,
+                port: 18797,
                 read_only: true,
                 roots: [("development".into(), root)].into(),
             };
@@ -339,7 +343,7 @@ mod tests {
         assert!(reopened.start_minimized);
         assert_eq!(
             profile.window_title(reopened.language),
-            "MuseLink · Development"
+            "Muse Toolbox · Development"
         );
         state.language = Language::Japanese;
         profile.save_desktop(&state).unwrap();
@@ -347,7 +351,7 @@ mod tests {
         assert_eq!(reopened_ja.language, Language::Japanese);
         assert_eq!(
             profile.window_title(reopened_ja.language),
-            "MuseLink · 開発モード"
+            "Muse Toolbox · 開発モード"
         );
         assert!(!DesktopState::default().start_minimized);
         assert!(DesktopState::default().close_to_tray);
@@ -389,7 +393,7 @@ mod tests {
         assert!(!p.load_desktop().unwrap().desired_enabled);
         assert_eq!(
             BridgeConfig::load_from(&p.config_path()).unwrap().port,
-            18795
+            18797
         );
         std::fs::remove_dir_all(home).unwrap();
     }

@@ -585,6 +585,7 @@ fn inspect_shell_high_risk(command: &str) -> Vec<&'static str> {
         push("path_escape_attempt");
     }
     if lower.contains(".muse-bridge")
+        || lower.contains(".muse-toolbox")
         || lower.contains("\\.ssh")
         || lower.contains("/.ssh")
         || lower.contains("\\.aws")

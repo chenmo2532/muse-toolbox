@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/muselink-logo.png" alt="MuseLink 应用图标" width="128">
+  <img src="assets/muse-toolbox-logo.png" alt="Muse工具箱应用图标" width="128">
 </p>
 
-> 本分支是「Muse工具箱」画布原型。新增功能和发布限制见 [TOOLBOX.md](TOOLBOX.md)。原项目署名与许可保留。
+> 这是基于 [Aenvo/MuseLink](https://github.com/Aenvo/MuseLink) 的「Muse工具箱」独立试用版。画布仍处于规划阶段，详见 [TOOLBOX.md](TOOLBOX.md)。原作者版权与 MIT 许可保留。
 
-<h1 align="center">MuseLink · Muse连接器</h1>
+<h1 align="center">Muse工具箱</h1>
 
 <p align="center">
   让 Muse 在你授权的文件夹和磁盘中搜索、读取、写入 Windows 本机文件，并按需在写受限沙箱与本机审批保护下执行项目命令。
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> ·
-  <a href="https://github.com/Aenvo/MuseLink/releases/latest">下载最新版</a> ·
+  <a href="https://github.com/chenmo2532/muse-toolbox/releases/latest">下载最新版</a> ·
   <a href="#使用指南">使用指南</a> · <a href="#从源码构建">源码构建</a> ·
   <a href="CHANGELOG.md">更新日志</a>
 </p>

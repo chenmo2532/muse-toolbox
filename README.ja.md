@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="assets/muselink-logo.png" alt="MuseLink アプリアイコン" width="128">
+  <img src="assets/muse-toolbox-logo.png" alt="Muse Toolbox アプリアイコン" width="128">
 </p>
 
-<h1 align="center">MuseLink — Muse ローカルファイルコネクタ</h1>
+> Muse Toolbox は [Aenvo/MuseLink](https://github.com/Aenvo/MuseLink) を基にした独立プレビュー版です。キャンバスは作業の計画用です。詳細は [TOOLBOX.md](TOOLBOX.md) を参照してください。元の著作権表示と MIT ライセンスを保持しています。
+
+<h1 align="center">Muse Toolbox</h1>
 
 <p align="center">
   許可したフォルダーやドライブ内で Muse にローカルファイルの検索・読み取り・書き込みを任せ、必要に応じて Windows の書き込み制限付きサンドボックスとローカル承認ダイアログのもとでプロジェクトコマンドも実行できます。
@@ -10,7 +12,7 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> ·
-  <a href="https://github.com/Aenvo/MuseLink/releases/latest">最新版をダウンロード</a> ·
+  <a href="https://github.com/chenmo2532/muse-toolbox/releases/latest">最新版をダウンロード</a> ·
   <a href="#クイックスタート">クイックスタート</a> · <a href="#ソースからビルド">ソースからビルド</a> ·
   <a href="CHANGELOG.en.md">変更履歴</a>
 </p>
@@ -59,7 +61,7 @@
 
 ## ダウンロードとインストール
 
-[GitHub Releases](https://github.com/Aenvo/MuseLink/releases/latest) から Windows x64 または Linux x64 ビルドを選択してください（Windows 版には WebView2 が必要です）。
+[GitHub Releases](https://github.com/chenmo2532/muse-toolbox/releases/latest) から Windows x64 または Linux x64 ビルドを選択してください（Windows 版には WebView2 が必要です）。
 
 | 配布形式 | ダウンロードと起動 |
 | --- | --- |
@@ -168,4 +170,3 @@ pnpm -C muse-connector tauri build --bundles app --config '{"bundle":{"createUpd
 ## ライセンスと謝辞
 
 本プロジェクトは [MIT License](./LICENSE) のもとでオープンソース公開されています。旧ファイル API は [muse-file-bridge](https://github.com/TTNAN/muse-file-bridge) v0.3 プロトコルに基づいています。サードパーティ製コンポーネントとライセンス表示については [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) をご覧ください。
-> このブランチは Muse Toolbox のキャンバス試作版です。追加機能と公開時の制限は [TOOLBOX.md](TOOLBOX.md) を参照してください。元の著作権表示とライセンスは保持しています。
